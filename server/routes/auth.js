@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import validate from '../middleware/validate.js';
+import protect from '../middleware/protect.js';
+import { register, login, getMe, updateProfile, registerValidation, loginValidation } from '../controllers/authController.js';
+const router = Router();
+router.post('/register', registerValidation, validate, register);
+router.post('/login',    loginValidation,    validate, login);
+router.get('/me',        protect, getMe);
+router.put('/profile',   protect, updateProfile);
+export default router;
